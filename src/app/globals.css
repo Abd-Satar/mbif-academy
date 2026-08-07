@@ -1,26 +1,276 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   MBIF design system — Tailwind v4 CSS-first theme.
+   Primary: blue · Secondary: red · Accent: cream
+
+   Colour is expressed in two layers:
+     1. Raw palette scales (primary/secondary/cream) — fixed hues.
+     2. Semantic tokens (surface, ink, line, brand…) — these flip in dark mode.
+   Components should reach for the semantic layer wherever a surface or a piece
+   of body copy has to work in both themes. Flat fills only — no gradients.
+   ========================================================================== */
+
+/* Class-based dark mode: `.dark` on <html>, set before paint by the inline
+   theme script in the root layout. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* --- Primary: deep, institutional blue --- */
+  --color-primary-50: #eef4fc;
+  --color-primary-100: #d8e6f8;
+  --color-primary-200: #b4cdf0;
+  --color-primary-300: #83ade5;
+  --color-primary-400: #4f87d6;
+  --color-primary-500: #2b66bd;
+  --color-primary-600: #1d4f9f;
+  --color-primary-700: #183f80;
+  --color-primary-800: #16346a;
+  --color-primary-900: #122a55;
+  --color-primary-950: #0a1a38;
+
+  /* --- Secondary: crimson red --- */
+  --color-secondary-50: #fdf2f3;
+  --color-secondary-100: #fbe0e3;
+  --color-secondary-200: #f7c5cb;
+  --color-secondary-300: #f19aa5;
+  --color-secondary-400: #e76477;
+  --color-secondary-500: #d93a53;
+  --color-secondary-600: #c31f3c;
+  --color-secondary-700: #a3182f;
+  --color-secondary-800: #87182b;
+  --color-secondary-900: #741829;
+  --color-secondary-950: #400910;
+
+  /* --- Accent: warm cream / soft gold --- */
+  --color-cream-50: #fdfbf6;
+  --color-cream-100: #faf5e9;
+  --color-cream-200: #f4ead1;
+  --color-cream-300: #ecdab0;
+  --color-cream-400: #e0c184;
+  --color-cream-500: #d4a95f;
+  --color-cream-600: #c08f43;
+  --color-cream-700: #a07138;
+  --color-cream-800: #825d33;
+  --color-cream-900: #6b4d2d;
+
+  /* --- Semantic tokens (light values; `.dark` overrides them below) ---
+     surface   page background
+     raised    alternating band, one step from the page
+     card      panels that sit on top of either background
+     deep      permanently dark band (hero, footer, CTA)
+     ink       body copy · line: borders and rules
+     brand     primary action colour · on-brand: text placed on it
+     accent    gold used for eyebrows and highlights                        */
+  --color-surface: #fdfbf6;
+  --color-raised: #faf5e9;
+  --color-card: #ffffff;
+  --color-card-soft: #f6f2ea;
+  --color-deep: #0a1a38;
+  --color-deep-raised: #122a55;
+  --color-ink: #0a1a38;
+  --color-ink-soft: #1e3a66;
+  --color-line: #d8e6f8;
+  --color-line-strong: #b4cdf0;
+  --color-brand: #16346a;
+  --color-brand-hover: #122a55;
+  --color-brand-soft: #eef4fc;
+  --color-on-brand: #fdfbf6;
+  --color-accent: #a07138;
+  --color-accent-bright: #d4a95f;
+  /* Crimson eyebrow labels. secondary-600 clears 4.5:1 on the light surfaces
+     but only reaches ~3:1 on the dark ones, so it lightens in dark mode. */
+  --color-eyebrow: #c31f3c;
+
+  /* --- Typography --- */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-arabic: var(--font-amiri), "Scheherazade New", serif;
+
+  /* --- Shadows tuned to the blue palette rather than neutral black --- */
+  --shadow-soft: 0 1px 2px rgba(10, 26, 56, 0.04), 0 4px 12px rgba(10, 26, 56, 0.06);
+  --shadow-card: 0 2px 4px rgba(10, 26, 56, 0.04), 0 12px 28px -8px rgba(10, 26, 56, 0.12);
+  --shadow-lift: 0 8px 20px -6px rgba(10, 26, 56, 0.16), 0 24px 48px -16px rgba(10, 26, 56, 0.2);
+  --shadow-glow: 0 0 0 1px rgba(212, 169, 95, 0.25), 0 16px 48px -12px rgba(18, 42, 85, 0.4);
+
+  /* --- Motion --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Dark theme: the same tokens, re-pointed. Because Tailwind v4 utilities
+   compile to `var(--color-…)`, every `bg-surface` / `text-ink` in the app
+   follows this switch with no per-component `dark:` variant. */
+.dark {
+  --color-surface: #071427;
+  --color-raised: #0a1a38;
+  --color-card: #102343;
+  --color-card-soft: #0d1d38;
+  --color-deep: #050f1f;
+  --color-deep-raised: #0e2247;
+  --color-ink: #eaf1fb;
+  --color-ink-soft: #b7c8e0;
+  --color-line: #1f3660;
+  --color-line-strong: #2b4a7d;
+  --color-brand: #2b66bd;
+  --color-brand-hover: #4f87d6;
+  --color-brand-soft: #12294f;
+  --color-on-brand: #ffffff;
+  --color-accent: #e0c184;
+  --color-accent-bright: #ecdab0;
+  --color-eyebrow: #e76477;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 8px 20px -6px rgba(0, 0, 0, 0.5), 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 0 1px rgba(212, 169, 95, 0.22), 0 16px 48px -12px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
   }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.4s var(--ease-out-expo),
+      color 0.4s var(--ease-out-expo);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent-bright);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Anchored sections clear the fixed header. */
+  [id] { scroll-margin-top: 6.5rem; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+@utility text-balance-none {
+  text-wrap: initial;
+}
+
+/* Arabic passages: larger line height and RTL flow. */
+@utility font-arabic-display {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  line-height: 2;
+}
+
+/* Subtle Islamic geometric field used behind dark sections. */
+@utility bg-geometric {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4a95f' stroke-width='1'%3E%3Cpath d='M40 0 80 40 40 80 0 40z'/%3E%3Cpath d='M40 14 66 40 40 66 14 40z'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+@utility bg-geometric-fine {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.8'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+/* --------------------------------------------------------------------------
+   Swiper overrides — keep the library's chrome on-brand in both themes.
+   -------------------------------------------------------------------------- */
+.mbif-swiper {
+  padding-bottom: 3.25rem !important;
+}
+
+.mbif-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+.mbif-swiper .swiper-pagination-bullet {
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--color-line-strong);
+  opacity: 1;
+  transition: width 0.3s var(--ease-out-expo), background-color 0.3s;
+}
+
+.mbif-swiper .swiper-pagination-bullet-active {
+  width: 1.75rem;
+  border-radius: 999px;
+  background: var(--color-secondary-600);
+}
+
+.mbif-swiper .swiper-slide {
+  height: auto;
+}
+
+/* Arrows are rendered as real <button>s in React so they stay keyboard- and
+   screen-reader-friendly; Swiper's own nav chrome is suppressed. */
+.mbif-swiper .swiper-button-next,
+.mbif-swiper .swiper-button-prev {
+  display: none;
+}
+
+/* Slides in a loop that are outside the viewport must not be reachable by
+   keyboard — Swiper marks them aria-hidden and this stops focus leaking in. */
+.mbif-swiper .swiper-slide[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.mbif-swiper .swiper-slide-visible {
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
