@@ -3,8 +3,7 @@ import { Plus_Jakarta_Sans, Playfair_Display, Amiri } from "next/font/google";
 import "./globals.css";
 import "swiper/css";
 import "swiper/css/pagination";
-import "swiper/css/effect-coverflow";
-import "swiper/css/effect-fade";
+import "swiper/css/effect-creative";
 
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -94,6 +93,12 @@ const jsonLd = {
   url: siteConfig.url,
   email: siteConfig.email,
   telephone: siteConfig.phone,
+  // `sameAs` lists profiles the organisation owns. The WhatsApp entry is a chat
+  // deep-link rather than a profile, so it is deliberately left out.
+  sameAs: [
+    "https://www.facebook.com/share/1ELfpsesNo/",
+    "https://www.tiktok.com/@majmahulbahrainfoundati0",
+  ],
 };
 
 export default function RootLayout({
@@ -104,6 +109,8 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       className={`${jakarta.variable} ${playfair.variable} ${amiri.variable}`}
+      // The inline theme script adds `class="dark"` and a colorScheme style to
+      // <html> before React hydrates, so the server markup never matches here.
       suppressHydrationWarning
     >
       <head>
@@ -113,7 +120,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
       </head>
-      <body className="flex min-h-screen flex-col antialiased">
+      {/* Browser extensions commonly stamp attributes onto <body> before React
+          hydrates — ColorZilla's `cz-shortcut-listen`, password managers, and
+          translation tools all do it — which React reports as a hydration
+          mismatch. This suppresses the warning for <body>'s own attributes
+          only; mismatches inside the tree are still reported normally. */}
+      <body
+        className="flex min-h-screen flex-col antialiased"
+        suppressHydrationWarning
+      >
         <script
           type="application/ld+json"
           // Static, developer-authored object — no user input is interpolated.

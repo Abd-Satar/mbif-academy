@@ -22,7 +22,7 @@ export function CtaBand({
   secondaryHref,
 }: CtaBandProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-deep py-24 text-center lg:py-28">
+    <section className="relative isolate overflow-hidden bg-deep py-16 text-center sm:py-24 lg:py-28">
       <div
         className="bg-geometric pointer-events-none absolute inset-0 -z-10 opacity-[0.1]"
         aria-hidden="true"

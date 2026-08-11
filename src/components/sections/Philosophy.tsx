@@ -37,8 +37,8 @@ export function Philosophy({
     <section
       className={
         background === "raised"
-          ? "bg-raised py-24 lg:py-28"
-          : "bg-surface py-24 lg:py-28"
+          ? "bg-raised py-16 sm:py-24 lg:py-28"
+          : "bg-surface py-16 sm:py-24 lg:py-28"
       }
     >
       <Container>

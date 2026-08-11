@@ -71,7 +71,7 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <section className="bg-surface py-24 lg:py-28">
+      <section className="bg-surface py-16 sm:py-24 lg:py-28">
         <Container>
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
             <Reveal direction="right">
@@ -94,8 +94,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   What started as an evening class has grown into an academy
-                  serving more than a thousand students across thirty-five
-                  countries. The method has not changed. Small classes, named
+                  serving over a hundred students across eight countries. The method has not changed. Small classes, named
                   teachers, published syllabi, and honest reporting on how each
                   student is actually doing.
                 </p>
@@ -132,9 +131,9 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & vision */}
-      <section className="bg-raised py-24 lg:py-28">
+      <section className="bg-raised py-16 sm:py-24 lg:py-28">
         <Container>
-          <SectionHeading eyebrow="Purpose" title="Mission & vision" className="mb-14" />
+          <SectionHeading eyebrow="Purpose" title="Mission & vision" className="mb-10 sm:mb-14" />
 
           <Stagger className="grid gap-6 md:grid-cols-2">
             <StaggerItem className="h-full">
@@ -183,7 +182,7 @@ export default function AboutPage() {
       <Stats />
 
       {/* Method */}
-      <section className="bg-raised py-24 lg:py-28">
+      <section className="bg-raised py-16 sm:py-24 lg:py-28">
         <Container>
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
             <Reveal direction="left" className="lg:order-2">

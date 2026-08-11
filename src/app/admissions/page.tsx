@@ -55,26 +55,28 @@ export default function AdmissionsPage() {
       />
 
       {/* What we ask of applicants */}
-      <section className="bg-surface py-24 lg:py-28">
+      <section className="bg-surface py-16 sm:py-24 lg:py-28">
         <Container>
           <SectionHeading
             eyebrow="Before you apply"
             title="What we ask of applicants"
             description="Our entry requirements are deliberately light. What matters is commitment to attendance, not prior attainment — and a connection good enough to hold a live lesson."
-            className="mb-14"
+            className="mb-10 sm:mb-14"
           />
 
           <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {requirements.map((r) => (
               <StaggerItem key={r.title} className="h-full">
-                <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-7 shadow-soft">
-                  <span className="mb-5 grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-primary-700 dark:text-primary-300">
-                    <Icon name="check" className="h-5 w-5" strokeWidth={2.5} />
-                  </span>
-                  <h3 className="font-display text-lg font-bold text-ink">
-                    {r.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink/70">
+                <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-6 shadow-soft sm:p-7">
+                  <div className="flex items-center gap-4 sm:block">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-primary-700 sm:mb-5 dark:text-primary-300">
+                      <Icon name="check" className="h-5 w-5" strokeWidth={2.5} />
+                    </span>
+                    <h3 className="font-display text-lg font-bold text-ink">
+                      {r.title}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/70 sm:mt-2.5">
                     {r.body}
                   </p>
                 </article>
@@ -85,13 +87,13 @@ export default function AdmissionsPage() {
       </section>
 
       {/* Application form */}
-      <section id="apply" className="bg-raised py-24 lg:py-28">
+      <section id="apply" className="bg-raised py-16 sm:py-24 lg:py-28">
         <Container size="narrow" className="max-w-4xl">
           <SectionHeading
             eyebrow="Application"
             title="Apply for a place"
             description="It takes about three minutes. We reply within two working days to arrange your free assessment call."
-            className="mb-12"
+            className="mb-9 sm:mb-12"
           />
 
           <Reveal>

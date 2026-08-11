@@ -18,9 +18,9 @@ export function Testimonials() {
   useCarouselMotion(swiper);
 
   return (
-    <section className="bg-raised py-24 lg:py-28">
+    <section className="bg-raised py-16 sm:py-24 lg:py-28">
       <Container>
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div className="mb-9 flex flex-wrap items-end sm:mb-12 justify-between gap-6">
           <SectionHeading
             eyebrow="Student voices"
             title="What our families say"

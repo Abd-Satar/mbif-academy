@@ -10,7 +10,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, breadcrumb }: PageHeaderProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-deep pt-32 pb-16 text-center lg:pt-40 lg:pb-20">
+    <section className="relative isolate overflow-hidden bg-deep pt-28 pb-12 text-center sm:pt-32 sm:pb-16 lg:pt-40 lg:pb-20">
       <div
         className="bg-geometric pointer-events-none absolute inset-0 -z-10 opacity-[0.1]"
         aria-hidden="true"

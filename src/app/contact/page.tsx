@@ -6,13 +6,13 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/motion/Reveal";
-import { contactFaqs, siteConfig } from "@/lib/data";
+import { contactFaqs, siteConfig, socialLinks } from "@/lib/data";
 import type { IconName } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with MBIF Online Academy — admissions enquiries, existing student support, safeguarding contacts and office hours across time zones.",
+    "Get in touch with MBIF Online Academy — admissions enquiries, support for existing students, safeguarding, and office hours across time zones.",
 };
 
 interface ContactRow {
@@ -26,16 +26,9 @@ interface ContactRow {
 const contactRows: ContactRow[] = [
   {
     icon: "mail",
-    label: "Admissions",
+    label: "Email",
     value: siteConfig.email,
     href: `mailto:${siteConfig.email}`,
-    tone: "primary",
-  },
-  {
-    icon: "mail",
-    label: "Student support",
-    value: siteConfig.supportEmail,
-    href: `mailto:${siteConfig.supportEmail}`,
     tone: "primary",
   },
   {
@@ -44,13 +37,6 @@ const contactRows: ContactRow[] = [
     value: siteConfig.phone,
     href: `tel:${siteConfig.phone.replace(/\s/g, "")}`,
     tone: "primary",
-  },
-  {
-    icon: "shield",
-    label: "Safeguarding lead",
-    value: siteConfig.safeguardingEmail,
-    href: `mailto:${siteConfig.safeguardingEmail}`,
-    tone: "secondary",
   },
   {
     icon: "clock",
@@ -76,7 +62,7 @@ export default function ContactPage() {
         breadcrumb="Contact"
       />
 
-      <section className="bg-surface py-24 lg:py-28">
+      <section className="bg-surface py-16 sm:py-24 lg:py-28">
         <Container>
           <div className="grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
             <Reveal direction="right">
@@ -89,11 +75,12 @@ export default function ContactPage() {
                 Direct lines
               </p>
               <h2 className="text-3xl leading-tight font-bold text-ink">
-                Reach the right desk
+                How to reach us
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-ink/70">
-                Going straight to the relevant team is usually quicker than the
-                general enquiry address.
+                One inbox and one number reach the whole Foundation —
+                admissions, existing students, safeguarding and teaching
+                enquiries all arrive in the same place.
               </p>
 
               <ul className="mt-8 flex flex-col gap-4">
@@ -130,6 +117,29 @@ export default function ContactPage() {
                 ))}
               </ul>
 
+              <div className="mt-8 border-t border-line pt-7">
+                <h3 className="text-xs font-bold tracking-[0.15em] text-ink/60 uppercase">
+                  Find us online
+                </h3>
+                <ul className="mt-4 flex flex-col gap-2.5">
+                  {socialLinks.map((s) => (
+                    <li key={s.platform}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-baseline gap-2 text-sm text-ink/70 transition-colors hover:text-secondary-600 dark:hover:text-secondary-300"
+                      >
+                        <span className="font-semibold text-ink">
+                          {s.platform}
+                        </span>
+                        <span className="break-all">{s.handle}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <div className="mt-8 rounded-3xl border border-line bg-card p-7 shadow-soft">
                 <h3 className="font-display text-lg font-bold text-ink">
                   Teaching with us
@@ -139,10 +149,10 @@ export default function ContactPage() {
                   and subject teachers. Send a CV and a short note on your ijāzah
                   or teaching qualification to{" "}
                   <a
-                    href={`mailto:${siteConfig.careersEmail}`}
+                    href={`mailto:${siteConfig.email}`}
                     className="font-semibold text-secondary-600 hover:underline dark:text-secondary-300"
                   >
-                    {siteConfig.careersEmail}
+                    {siteConfig.email}
                   </a>
                   .
                 </p>

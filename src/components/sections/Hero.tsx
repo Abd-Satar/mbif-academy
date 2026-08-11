@@ -4,7 +4,13 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCarouselMotion } from "@/hooks/useCarouselMotion";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Autoplay, EffectFade, Keyboard, Pagination } from "swiper/modules";
+import {
+  A11y,
+  Autoplay,
+  EffectCreative,
+  Keyboard,
+  Pagination,
+} from "swiper/modules";
 import type { Swiper as SwiperClass } from "swiper";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -12,8 +18,8 @@ import { CarouselArrows } from "@/components/ui/CarouselArrows";
 import { courses, heroSlides } from "@/lib/data";
 
 const heroProof = [
-  { value: "1,200+", label: "Students enrolled" },
-  { value: "35", label: "Countries represented" },
+  { value: "100+", label: "Students taught" },
+  { value: "8", label: "Countries represented" },
   { value: "5", label: "Disciplines taught" },
 ];
 
@@ -25,12 +31,11 @@ const fadeUp = {
 export function Hero() {
   const preview = courses.slice(0, 5);
   const [swiper, setSwiper] = useState<SwiperClass | null>(null);
-  const [active, setActive] = useState(0);
   // Autoplay is switched off imperatively for reduced-motion visitors.
   useCarouselMotion(swiper);
 
   return (
-    <section className="relative isolate overflow-hidden bg-surface pt-32 pb-20 text-ink lg:pt-40 lg:pb-28">
+    <section className="relative isolate overflow-hidden bg-surface pt-28 pb-14 text-ink sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28">
       {/* A single flat fill with the geometric field over it — the blurred
           colour blooms were removed because they read as a gradient. */}
       <div
@@ -39,23 +44,32 @@ export function Hero() {
       />
 
       <Container>
-        <div className="grid items-center gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+        <div className="grid items-center gap-10 sm:gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
           {/* min-w-0: grid items default to min-width:auto, which would let the
               headline's intrinsic width widen the column and push the card out. */}
           <div className="min-w-0">
             <Swiper
-              modules={[Autoplay, Pagination, Keyboard, A11y, EffectFade]}
-              effect="fade"
-              fadeEffect={{ crossFade: true }}
+              modules={[Autoplay, Pagination, Keyboard, A11y, EffectCreative]}
+              // The outgoing slide drifts left and fades under the incoming
+              // one, which arrives from the right — a carousel movement rather
+              // than the cross-fade this used to do, where nothing travelled.
+              effect="creative"
+              creativeEffect={{
+                limitProgress: 1,
+                // The outgoing slide clears the full width as it fades. A
+                // shorter travel leaves both headlines stacked in the same
+                // space mid-transition, which reads as a smear.
+                prev: { translate: ["-100%", 0, 0], opacity: 0 },
+                next: { translate: ["100%", 0, 0], opacity: 0 },
+              }}
               slidesPerView={1}
               loop
-              speed={700}
+              speed={750}
               // Slides differ in copy length; without this the band is sized to
               // the tallest one and short slides float in dead space.
               autoHeight
               keyboard={{ enabled: true }}
               onSwiper={setSwiper}
-              onSlideChange={(s) => setActive(s.realIndex)}
               autoplay={{
                 delay: 6500,
                 disableOnInteraction: false,
@@ -67,14 +81,17 @@ export function Hero() {
                 nextSlideMessage: "Next highlight",
                 paginationBulletMessage: "Go to highlight {{index}}",
               }}
-              className="mbif-swiper !pb-12"
+              className="mbif-swiper !pb-9 sm:!pb-12"
               aria-label="Academy highlights"
             >
               {heroSlides.map((slide, index) => (
                 <SwiperSlide key={slide.titleAccent}>
+                  {/* Staggered once on mount only. Re-running it per slide
+                      change would fade the copy in on top of the carousel's
+                      own movement, so the text lagged behind its own slide. */}
                   <motion.div
                     initial="hidden"
-                    animate={active === index ? "visible" : "hidden"}
+                    animate="visible"
                     transition={{ staggerChildren: 0.09 }}
                   >
                     <motion.p
@@ -150,12 +167,22 @@ export function Hero() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-2 flex flex-wrap items-center gap-3"
+              className="mt-2 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
-              <Button href="/admissions" variant="primary" size="lg">
+              <Button
+                href="/admissions"
+                variant="primary"
+                size="lg"
+                className="w-full sm:w-auto"
+              >
                 Start your application
               </Button>
-              <Button href="/courses" variant="outline" size="lg">
+              <Button
+                href="/courses"
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto"
+              >
                 Browse courses
               </Button>
               <CarouselArrows
@@ -169,14 +196,16 @@ export function Hero() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-line pt-8"
+              className="mt-10 grid grid-cols-3 gap-x-4 gap-y-5 border-t border-line pt-7 sm:mt-12 sm:flex sm:flex-wrap sm:gap-x-10 sm:pt-8"
             >
               {heroProof.map((p) => (
                 <div key={p.label}>
-                  <div className="font-display text-2xl font-bold text-accent sm:text-3xl">
+                  <div className="font-display text-xl font-bold text-accent sm:text-3xl">
                     {p.value}
                   </div>
-                  <div className="mt-1 text-sm text-ink/65">{p.label}</div>
+                  <div className="mt-1 text-xs leading-snug text-ink/65 sm:text-sm">
+                    {p.label}
+                  </div>
                 </div>
               ))}
             </motion.div>
@@ -190,7 +219,7 @@ export function Hero() {
             // A solid brand-blue panel. primary-800 rather than the darkest
             // navy so it still separates from the hero in dark mode, where the
             // surface behind it is itself dark.
-            className="rounded-3xl border border-white/10 bg-primary-800 p-6 shadow-lift sm:p-7"
+            className="rounded-3xl border border-white/10 bg-primary-800 p-5 shadow-lift sm:p-7"
           >
             <h2 className="mb-6 text-xs font-bold tracking-[0.16em] text-cream-400 uppercase">
               Popular programmes

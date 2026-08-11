@@ -28,13 +28,52 @@ export const siteConfig = {
   description:
     "An online academy teaching the Qur'an and the classical Arabic disciplines — syntax, morphology, rhetoric and prosody — live to students worldwide.",
   url: "https://www.mbif.edu",
-  email: "admissions@mbif.edu",
-  supportEmail: "support@mbif.edu",
-  safeguardingEmail: "safeguarding@mbif.edu",
-  careersEmail: "careers@mbif.edu",
-  phone: "+00 0000 000000",
+  /** The Foundation runs a single inbox and number — every enquiry, whether
+      admissions, support, safeguarding or teaching, arrives at the same place. */
+  email: "Buferlostricker4show@yahoo.com",
+  phone: "+20 111 992 6221",
   officeHours: "Sunday – Thursday, 09:00 – 18:00 GMT",
 } as const;
+
+/**
+ * ── CHANGING THE FOUNDER'S PHOTO ────────────────────────────────────────────
+ * 1. Put the image in the `public/` folder at the project root.
+ * 2. Set `src` to its path, leading slash included, and `width`/`height` to the
+ *    file's real pixel size. Any shape works — the frame follows the image.
+ * Setting `src` to "" restores the typographic placeholder.
+ */
+export const founderPhoto: { src: string; width: number; height: number } = {
+  src: "/founder.jpg",
+  // Real pixel dimensions. The frame is sized from these, so the whole
+  // photograph shows with nothing cropped — update them if you swap the image.
+  width: 831,
+  height: 1600,
+};
+
+/**
+ * Only accounts the Foundation actually holds are listed — an icon linking to
+ * `#` is worse than no icon. `handle` is what a visitor is told they are going
+ * to; `href` is where the icon sends them.
+ */
+export const socialLinks = [
+  {
+    platform: "WhatsApp",
+    handle: siteConfig.phone,
+    // wa.me is WhatsApp's own click-to-chat form and needs the number bare:
+    // no plus, no spaces.
+    href: `https://wa.me/${siteConfig.phone.replace(/[^\d]/g, "")}`,
+  },
+  {
+    platform: "Facebook",
+    handle: "Ballo Musa",
+    href: "https://www.facebook.com/share/1ELfpsesNo/",
+  },
+  {
+    platform: "TikTok",
+    handle: "@majmahulbahrainfoundati0",
+    href: "https://www.tiktok.com/@majmahulbahrainfoundati0",
+  },
+] as const;
 
 export const navLinks = [
   { href: "/", label: "Home" },
@@ -142,7 +181,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     title: "Global student meet-up",
-    caption: "Students from thirty-five countries in one online majlis.",
+    caption: "Students from eight countries in one online majlis.",
     category: "Community",
     icon: "globe",
     tone: "crimson",
@@ -257,10 +296,10 @@ export const features: Feature[] = [
 ];
 
 export const stats: Stat[] = [
-  { value: 1200, suffix: "+", label: "Students taught since 2016" },
-  { value: 35, suffix: "", label: "Countries represented" },
+  { value: 100, suffix: "+", label: "Students taught since 2016" },
+  { value: 8, suffix: "", label: "Countries represented" },
   { value: 96, suffix: "%", label: "Students who re-enrol each term" },
-  { value: 180, suffix: "+", label: "Huffāz & ijāzah graduates" },
+  { value: 5, suffix: "", label: "Disciplines taught" },
 ];
 
 export const testimonials: Testimonial[] = [
@@ -374,7 +413,7 @@ export const contactFaqs: Faq[] = [
   {
     question: "How quickly will I hear back?",
     answer:
-      "Within two working days for general enquiries, and the same day for anything raised through the safeguarding address. The office is closed on Fridays.",
+      "Within two working days for general enquiries, and the same day for anything urgent or safeguarding-related — mark it clearly in the subject line. The office is closed on Fridays.",
   },
   {
     question: "I need to cancel a lesson today — what do I do?",

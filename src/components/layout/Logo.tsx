@@ -17,7 +17,7 @@ export function Logo({ tone = "dark", className }: LogoProps) {
     >
       <span
         className={cn(
-          "grid h-11 w-11 shrink-0 place-items-center rounded-xl shadow-soft",
+          "grid h-10 w-10 shrink-0 place-items-center rounded-xl shadow-soft sm:h-11 sm:w-11",
           "bg-primary-800",
           "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105",
         )}
@@ -38,7 +38,7 @@ export function Logo({ tone = "dark", className }: LogoProps) {
       <span className="flex flex-col leading-tight">
         <span
           className={cn(
-            "font-display text-[0.98rem] font-bold tracking-tight",
+            "font-display text-[0.9rem] font-bold tracking-tight whitespace-nowrap sm:text-[0.98rem]",
             isLight ? "text-white" : "text-ink",
           )}
         >
@@ -46,7 +46,7 @@ export function Logo({ tone = "dark", className }: LogoProps) {
         </span>
         <span
           className={cn(
-            "text-[0.63rem] font-semibold tracking-[0.15em] uppercase",
+            "text-[0.58rem] font-semibold tracking-[0.13em] whitespace-nowrap uppercase sm:text-[0.63rem] sm:tracking-[0.15em]",
             isLight ? "text-cream-200/70" : "text-ink/60",
           )}
         >

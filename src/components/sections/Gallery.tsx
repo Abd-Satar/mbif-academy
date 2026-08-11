@@ -30,9 +30,9 @@ export function Gallery() {
   useCarouselMotion(swiper);
 
   return (
-    <section className="bg-surface py-24 lg:py-28">
+    <section className="bg-surface py-16 sm:py-24 lg:py-28">
       <Container>
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div className="mb-9 flex flex-wrap items-end sm:mb-12 justify-between gap-6">
           <SectionHeading
             eyebrow="Academy life"
             title="Inside a term at MBIF"

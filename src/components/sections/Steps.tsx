@@ -20,8 +20,8 @@ export function Steps({
     <section
       className={
         background === "raised"
-          ? "bg-raised py-24 lg:py-28"
-          : "bg-surface py-24 lg:py-28"
+          ? "bg-raised py-16 sm:py-24 lg:py-28"
+          : "bg-surface py-16 sm:py-24 lg:py-28"
       }
     >
       <Container>
@@ -29,7 +29,7 @@ export function Steps({
           eyebrow={eyebrow}
           title={title}
           description={description}
-          className="mb-16"
+          className="mb-10 sm:mb-16"
         />
 
         <Stagger className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">

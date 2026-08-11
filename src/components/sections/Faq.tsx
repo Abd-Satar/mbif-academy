@@ -28,8 +28,8 @@ export function Faq({
     <section
       className={
         background === "raised"
-          ? "bg-raised py-24 lg:py-28"
-          : "bg-surface py-24 lg:py-28"
+          ? "bg-raised py-16 sm:py-24 lg:py-28"
+          : "bg-surface py-16 sm:py-24 lg:py-28"
       }
     >
       <Container>
@@ -37,7 +37,7 @@ export function Faq({
           eyebrow={eyebrow}
           title={title}
           description={description}
-          className="mb-12"
+          className="mb-9 sm:mb-12"
         />
 
         <div className="mx-auto flex max-w-3xl flex-col gap-3">

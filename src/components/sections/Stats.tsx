@@ -45,7 +45,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export function Stats() {
   return (
-    <section className="relative isolate overflow-hidden bg-deep-raised py-20">
+    <section className="relative isolate overflow-hidden bg-deep-raised py-14 sm:py-20">
       <div
         className="bg-geometric pointer-events-none absolute inset-0 -z-10 opacity-[0.09]"
         aria-hidden="true"

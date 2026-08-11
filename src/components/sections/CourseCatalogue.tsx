@@ -11,13 +11,13 @@ import { courses } from "@/lib/data";
  */
 export function CourseCatalogue() {
   return (
-    <section className="bg-surface py-20 lg:py-24">
+    <section className="bg-surface py-14 sm:py-20 lg:py-24">
       <Container>
         <SectionHeading
           eyebrow="The curriculum"
           title="Five disciplines, one course each"
           description="The Qur'an first, then the disciplines that open it: syntax and morphology before rhetoric and prosody."
-          className="mb-14"
+          className="mb-10 sm:mb-14"
         />
 
         <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
