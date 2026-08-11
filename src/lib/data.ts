@@ -10,11 +10,19 @@ import type {
 } from "./types";
 
 /* --------------------------------------------------------------------------
-   PLACEHOLDER CONTENT
-   Every fact below (courses, statistics, contact details) is invented and must
-   be replaced with the Foundation's real information before this site goes
-   live. The Foundation teaches strictly online — there is no physical site, so
-   no address or venue should ever be added here. See README.md.
+   CONTENT
+
+   Supplied by the Foundation and safe to publish:
+     · founder, founderEpithet, motto · email, phone · socialLinks
+     · the five courses' titles and disciplines · every figure in `stats`
+
+   Still invented — verify before this site goes live:
+     · each course's schedule, duration, class size and age range
+     · the `url` (mbif.edu is a placeholder domain)
+     · the copy in features, values, steps, galleryItems and the FAQ answers
+
+   The Foundation teaches strictly online — there is no physical site, so no
+   address or venue should ever be added here. See README.md.
    -------------------------------------------------------------------------- */
 
 export const siteConfig = {
@@ -32,8 +40,13 @@ export const siteConfig = {
       admissions, support, safeguarding or teaching, arrives at the same place. */
   email: "Buferlostricker4show@yahoo.com",
   phone: "+20 111 992 6221",
-  officeHours: "Sunday – Thursday, 09:00 – 18:00 GMT",
 } as const;
+
+/**
+ * Shown at the top of the privacy, safeguarding and terms pages. Update it
+ * whenever any of those documents actually changes.
+ */
+export const legalLastUpdated = "10 August 2026";
 
 /**
  * ── CHANGING THE FOUNDER'S PHOTO ────────────────────────────────────────────
@@ -298,52 +311,17 @@ export const features: Feature[] = [
 export const stats: Stat[] = [
   { value: 100, suffix: "+", label: "Students taught since 2016" },
   { value: 8, suffix: "", label: "Countries represented" },
-  { value: 96, suffix: "%", label: "Students who re-enrol each term" },
+  { value: 50, suffix: "%", label: "Students who re-enrol each term" },
   { value: 5, suffix: "", label: "Disciplines taught" },
 ];
 
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "My son completed the Qur'an with MBIF over four years while attending school full time. The teaching was patient, consistent and genuinely invested in him.",
-    name: "Maryam H.",
-    role: "Parent · Manchester, UK",
-    initials: "MH",
-    rating: 5,
-  },
-  {
-    quote:
-      "I started Arabic at forty-three thinking I had left it far too late. Two years on I read classical texts with a dictionary and little else. The structure made the difference.",
-    name: "Omar D.",
-    role: "Adult learner · Toronto, Canada",
-    initials: "OD",
-    rating: 5,
-  },
-  {
-    quote:
-      "The monthly reports are what won me over. I always know exactly where my daughter is, what she is struggling with and what comes next.",
-    name: "Aisha B.",
-    role: "Parent · Lagos, Nigeria",
-    initials: "AB",
-    rating: 5,
-  },
-  {
-    quote:
-      "Small classes make all the difference online. My daughter recites every single lesson — she cannot hide at the back the way she did at weekend school.",
-    name: "Yusuf K.",
-    role: "Parent · Birmingham, UK",
-    initials: "YK",
-    rating: 5,
-  },
-  {
-    quote:
-      "I was nervous about studying naḥw online, but the teacher takes questions seriously and never rushes. It feels like a real classroom.",
-    name: "Khadijah S.",
-    role: "Adult learner · Dubai, UAE",
-    initials: "KS",
-    rating: 5,
-  },
-];
+/**
+ * Empty on purpose. The previous entries were invented, and quotes attributed
+ * to named people must not be published unless they are real and the people
+ * quoted have agreed to appear. Add real ones here and put <Testimonials />
+ * back into `app/page.tsx` — the section renders nothing while this is empty.
+ */
+export const testimonials: Testimonial[] = [];
 
 export const steps: Step[] = [
   {
@@ -413,7 +391,7 @@ export const contactFaqs: Faq[] = [
   {
     question: "How quickly will I hear back?",
     answer:
-      "Within two working days for general enquiries, and the same day for anything urgent or safeguarding-related — mark it clearly in the subject line. The office is closed on Fridays.",
+      "Within two working days for general enquiries, and the same day for anything urgent or safeguarding-related — mark it clearly in the subject line.",
   },
   {
     question: "I need to cancel a lesson today — what do I do?",

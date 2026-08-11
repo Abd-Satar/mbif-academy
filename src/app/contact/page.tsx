@@ -12,7 +12,7 @@ import type { IconName } from "@/lib/types";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with MBIF Online Academy — admissions enquiries, support for existing students, safeguarding, and office hours across time zones.",
+    "Get in touch with MBIF Online Academy — admissions enquiries, support for existing students, and safeguarding. Every class is taught live online.",
 };
 
 interface ContactRow {
@@ -39,12 +39,6 @@ const contactRows: ContactRow[] = [
     tone: "primary",
   },
   {
-    icon: "clock",
-    label: "Office hours",
-    value: `${siteConfig.officeHours} · Saturday 10:00 – 14:00 GMT · closed Friday`,
-    tone: "secondary",
-  },
-  {
     icon: "globe",
     label: "Where we teach",
     value:
@@ -58,7 +52,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         title="Contact us"
-        description="Questions about a programme, a timetable or an existing enrolment — the office replies within two working days, usually sooner."
+        description="Questions about a programme, a timetable or an existing enrolment — we reply within two working days, usually sooner."
         breadcrumb="Contact"
       />
 

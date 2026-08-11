@@ -6,7 +6,6 @@ import { Philosophy } from "@/components/sections/Philosophy";
 import { Steps } from "@/components/sections/Steps";
 import { Founder } from "@/components/sections/Founder";
 import { Gallery } from "@/components/sections/Gallery";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { features, homeFaqs } from "@/lib/data";
@@ -36,9 +35,7 @@ export default function HomePage() {
 
       <Gallery />
 
-      <Testimonials />
-
-      <Faq items={homeFaqs} />
+      <Faq items={homeFaqs} background="raised" />
 
       <CtaBand
         eyebrow="Autumn intake"

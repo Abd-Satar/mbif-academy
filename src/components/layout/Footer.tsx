@@ -121,17 +121,17 @@ export function Footer() {
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <Link href="#" className="transition-colors hover:text-cream-400">
+              <Link href="/privacy" className="transition-colors hover:text-cream-400">
                 Privacy policy
               </Link>
             </li>
             <li>
-              <Link href="#" className="transition-colors hover:text-cream-400">
+              <Link href="/safeguarding" className="transition-colors hover:text-cream-400">
                 Safeguarding
               </Link>
             </li>
             <li>
-              <Link href="#" className="transition-colors hover:text-cream-400">
+              <Link href="/terms" className="transition-colors hover:text-cream-400">
                 Terms of study
               </Link>
             </li>

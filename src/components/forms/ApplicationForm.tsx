@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Field, CheckboxField, FormStatus } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { useFormSubmit } from "@/hooks/useFormSubmit";
@@ -278,7 +279,14 @@ export function ApplicationForm() {
               error={errors.consent}
             >
               I consent to MBIF contacting me about this application and storing
-              these details in line with the privacy policy.
+              these details in line with the{" "}
+              <Link
+                href="/privacy"
+                className="font-semibold text-secondary-600 underline dark:text-secondary-300"
+              >
+                privacy policy
+              </Link>
+              .
             </CheckboxField>
           </div>
         </div>

@@ -12,10 +12,18 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/motion/Reveal";
 import { testimonials } from "@/lib/data";
 
+/**
+ * Not currently rendered anywhere: the fictional quotes were removed and
+ * `testimonials` is empty. Add real ones to `lib/data.ts` and drop
+ * `<Testimonials />` back into a page to bring the section back.
+ */
 export function Testimonials() {
   const [swiper, setSwiper] = useState<SwiperClass | null>(null);
   // Autoplay is switched off imperatively for reduced-motion visitors.
   useCarouselMotion(swiper);
+
+  // An empty carousel would render a heading over a blank strip.
+  if (testimonials.length === 0) return null;
 
   return (
     <section className="bg-raised py-16 sm:py-24 lg:py-28">
