@@ -5,6 +5,7 @@ import { FeaturedCourses } from "@/components/sections/FeaturedCourses";
 import { Philosophy } from "@/components/sections/Philosophy";
 import { Steps } from "@/components/sections/Steps";
 import { Founder } from "@/components/sections/Founder";
+import { WeeklyVideo } from "@/components/sections/WeeklyVideo";
 import { Gallery } from "@/components/sections/Gallery";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -32,6 +33,8 @@ export default function HomePage() {
       <Steps background="surface" />
 
       <Founder background="raised" />
+
+      <WeeklyVideo />
 
       <Gallery />
 
