@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Field, CheckboxField, FormStatus } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { useFormSubmit } from "@/hooks/useFormSubmit";
+import { HONEYPOT_FIELD } from "@/lib/forms/schema";
 
 interface Values {
   name: string;
@@ -35,6 +36,8 @@ const topics = [
 export function ContactForm() {
   const [values, setValues] = useState<Values>(initialValues);
   const [consent, setConsent] = useState(false);
+  // Hidden from people, visible to bots — see HONEYPOT_FIELD.
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Partial<Record<keyof Values | "consent", string>>>({});
   const { status, message, submit } = useFormSubmit();
 
@@ -68,14 +71,22 @@ export function ContactForm() {
     e.preventDefault();
     if (!validate()) return;
 
-    const ok = await submit(
-      { ...values, consent: String(consent) },
-      "Thank you — your message has reached the office. We reply within two working days.",
+    const result = await submit(
+      "/api/enquiries",
+      { ...values, consent, [HONEYPOT_FIELD]: honeypot },
+      "Thank you — your message has reached us. We reply within two working days.",
     );
 
-    if (ok) {
+    if (result.ok) {
       setValues(initialValues);
       setConsent(false);
+      return;
+    }
+
+    // The server is authoritative: show whatever it rejected, even where the
+    // browser considered the field valid.
+    if (result.fieldErrors) {
+      setErrors((current) => ({ ...current, ...result.fieldErrors }));
     }
   }
 
@@ -89,6 +100,19 @@ export function ContactForm() {
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-7">
+        <div className="absolute -left-[9999px] top-0 h-0 w-0 overflow-hidden" aria-hidden="true">
+          <label htmlFor="contact-website">Leave this field empty</label>
+          <input
+            id="contact-website"
+            name={HONEYPOT_FIELD}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Your name" name="name" required error={errors.name}>
             {(p) => (

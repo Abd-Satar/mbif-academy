@@ -18,8 +18,14 @@ export function NewsletterForm() {
     }
 
     setError("");
-    const ok = await submit({ email }, "You're subscribed. Look out for our next update.");
-    if (ok) setEmail("");
+    const result = await submit(
+      "/api/newsletter",
+      { email },
+      "You're subscribed. Look out for our next update.",
+    );
+
+    if (result.ok) setEmail("");
+    else if (result.fieldErrors?.email) setError(result.fieldErrors.email);
   }
 
   return (
@@ -62,6 +68,18 @@ export function NewsletterForm() {
             className="mt-2 text-xs text-secondary-300"
           >
             {error}
+          </motion.p>
+        )}
+
+        {status === "error" && !error && (
+          <motion.p
+            role="alert"
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="mt-2 text-xs text-secondary-300"
+          >
+            {message}
           </motion.p>
         )}
 

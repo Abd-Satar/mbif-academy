@@ -6,6 +6,7 @@ import { Field, CheckboxField, FormStatus } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { useFormSubmit } from "@/hooks/useFormSubmit";
 import { programmeOptions } from "@/lib/data";
+import { HONEYPOT_FIELD } from "@/lib/forms/schema";
 
 interface Values {
   firstName: string;
@@ -50,6 +51,8 @@ const timezones = [
 export function ApplicationForm() {
   const [values, setValues] = useState<Values>(initialValues);
   const [consent, setConsent] = useState(false);
+  // Hidden from people, visible to bots — see HONEYPOT_FIELD.
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Partial<Record<keyof Values | "consent", string>>>({});
   const { status, message, submit } = useFormSubmit();
 
@@ -91,20 +94,39 @@ export function ApplicationForm() {
       return;
     }
 
-    const ok = await submit(
-      { ...values, consent: String(consent) },
+    const result = await submit(
+      "/api/applications",
+      { ...values, consent, [HONEYPOT_FIELD]: honeypot },
       "Application received. We'll email you within two working days to arrange your free assessment call.",
     );
 
-    if (ok) {
+    if (result.ok) {
       setValues(initialValues);
       setConsent(false);
+      return;
+    }
+
+    if (result.fieldErrors) {
+      setErrors((current) => ({ ...current, ...result.fieldErrors }));
     }
   }
 
   return (
     <div className="rounded-3xl border border-line bg-card p-7 shadow-soft sm:p-10">
       <form onSubmit={handleSubmit} noValidate>
+        <div className="absolute -left-[9999px] top-0 h-0 w-0 overflow-hidden" aria-hidden="true">
+          <label htmlFor="application-website">Leave this field empty</label>
+          <input
+            id="application-website"
+            name={HONEYPOT_FIELD}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Student's first name" name="firstName" required error={errors.firstName}>
             {(p) => (
