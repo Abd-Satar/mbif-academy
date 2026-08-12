@@ -118,6 +118,7 @@ export function ApplicationForm() {
           <label htmlFor="application-website">Leave this field empty</label>
           <input
             id="application-website"
+            suppressHydrationWarning
             name={HONEYPOT_FIELD}
             type="text"
             tabIndex={-1}

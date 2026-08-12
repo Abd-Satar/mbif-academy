@@ -104,6 +104,7 @@ export function ContactForm() {
           <label htmlFor="contact-website">Leave this field empty</label>
           <input
             id="contact-website"
+            suppressHydrationWarning
             name={HONEYPOT_FIELD}
             type="text"
             tabIndex={-1}

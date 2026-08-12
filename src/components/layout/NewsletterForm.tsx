@@ -36,6 +36,7 @@ export function NewsletterForm() {
         </label>
         <input
           id="newsletter-email"
+          suppressHydrationWarning
           name="email"
           type="email"
           value={email}

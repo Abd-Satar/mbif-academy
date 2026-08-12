@@ -20,6 +20,7 @@ interface FieldProps {
     className: string;
     "aria-invalid": boolean | undefined;
     "aria-describedby": string | undefined;
+    suppressHydrationWarning: true;
   }) => React.ReactNode;
 }
 
@@ -56,6 +57,11 @@ export function Field({
         ),
         "aria-invalid": error ? true : undefined,
         "aria-describedby": error ? errorId : undefined,
+        // Password managers, Grammarly and similar extensions stamp their own
+        // attributes onto form controls before React hydrates, which React
+        // reports as a mismatch. This covers the control's own attributes
+        // only — a genuine mismatch in its children is still reported.
+        suppressHydrationWarning: true,
       })}
 
       <AnimatePresence>
@@ -106,6 +112,7 @@ export function CheckboxField({
           type="checkbox"
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
+          suppressHydrationWarning
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           className="mt-0.5 h-[1.15rem] w-[1.15rem] shrink-0 accent-primary-700"
