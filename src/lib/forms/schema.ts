@@ -65,11 +65,16 @@ export type SubscriptionField = "email" | "form";
 export type EnquiryField = keyof EnquiryPayload | "consent" | "form";
 export type ApplicationField = keyof ApplicationPayload | "consent" | "form";
 
-/** Reads a field as a trimmed string. Anything that is not a string — a
- *  number, an object, an array smuggled in as JSON — becomes "" and then
- *  fails the required check, rather than reaching `.trim()` and throwing. */
+/** Reads a field as a trimmed string.
+ *
+ *  Numbers are accepted and stringified — JSON callers naturally send `age: 11`
+ *  rather than `"11"`, and rejecting that as "required" is both wrong and
+ *  confusing. Objects, arrays and null become "" and then fail the required
+ *  check, rather than reaching `.trim()` and throwing. */
 function str(value: unknown): string {
-  return typeof value === "string" ? value.trim() : "";
+  if (typeof value === "string") return value.trim();
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  return "";
 }
 
 /** Control characters have no place in a name or subject line and are a common
@@ -88,9 +93,11 @@ function isSingleLine(value: string): boolean {
 function checkText(
   value: string,
   limit: number,
-  { required = true, multiline = false } = {},
+  { required = true, multiline = false, min = 0 } = {},
 ): string | undefined {
   if (!value) return required ? "This field is required." : undefined;
+  if (value.length < min)
+    return `Please give us at least ${min} characters so we can help.`;
   if (value.length > limit) return `Please keep this under ${limit} characters.`;
   if (!multiline && !isSingleLine(value)) return "Please remove line breaks.";
   return undefined;
@@ -117,7 +124,10 @@ export function validateEnquiry(
     errors.email = "Enter a valid email address.";
   errors.phone = checkText(phone, LIMITS.phone, { required: false });
   errors.topic = checkText(topic, LIMITS.topic);
-  errors.message = checkText(message, LIMITS.message, { multiline: true });
+  errors.message = checkText(message, LIMITS.message, {
+    multiline: true,
+    min: 20,
+  });
 
   // Consent is a legal requirement, not a formality — it is what the privacy
   // policy relies on, so it is re-checked here and not taken on trust.

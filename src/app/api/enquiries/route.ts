@@ -1,5 +1,6 @@
 import { deliver, DeliveryNotConfiguredError } from "@/lib/forms/deliver";
 import { clientKey, rateLimit } from "@/lib/forms/rate-limit";
+import { readJsonCapped } from "@/lib/forms/request";
 import { isBot, validateEnquiry } from "@/lib/forms/schema";
 
 /** Never cached, and never prerendered — this only ever handles POSTs. */
@@ -9,15 +10,11 @@ export const dynamic = "force-dynamic";
  *  dozens is not. Generous enough that nobody legitimate will meet it. */
 const LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
 
-/** Anything larger is not a genuine enquiry. Checked before parsing so a huge
- *  body is rejected without being read into memory. */
+/** Anything larger is not a genuine enquiry. Enforced while the body is read,
+ *  so the stream is abandoned as soon as the limit is passed. */
 const MAX_BYTES = 16 * 1024;
 
 export async function POST(request: Request) {
-  const declared = Number(request.headers.get("content-length") ?? 0);
-  if (declared > MAX_BYTES)
-    return Response.json({ error: "Message too large." }, { status: 413 });
-
   const { allowed, retryAfter } = rateLimit(
     `enquiry:${clientKey(request)}`,
     LIMIT,
@@ -29,12 +26,15 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: "Malformed request." }, { status: 400 });
+  // Enforced on the bytes actually received, not on a header the caller
+  // controls and a chunked request omits entirely.
+  const read = await readJsonCapped(request, MAX_BYTES);
+  if (!read.ok) {
+    return read.reason === "too-large"
+      ? Response.json({ error: "Message too large." }, { status: 413 })
+      : Response.json({ error: "Malformed request." }, { status: 400 });
   }
+  const body = read.value;
 
   // Answered exactly like a success so a bot cannot tell it was caught.
   if (isBot(body)) return Response.json({ ok: true }, { status: 200 });

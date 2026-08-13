@@ -1,5 +1,6 @@
 import { deliver, DeliveryNotConfiguredError } from "@/lib/forms/deliver";
 import { clientKey, rateLimit } from "@/lib/forms/rate-limit";
+import { readJsonCapped } from "@/lib/forms/request";
 import { isBot, validateSubscription } from "@/lib/forms/schema";
 
 export const dynamic = "force-dynamic";
@@ -9,10 +10,6 @@ const LIMIT = { limit: 3, windowMs: 60 * 60 * 1000 };
 const MAX_BYTES = 4 * 1024;
 
 export async function POST(request: Request) {
-  const declared = Number(request.headers.get("content-length") ?? 0);
-  if (declared > MAX_BYTES)
-    return Response.json({ error: "Request too large." }, { status: 413 });
-
   const { allowed, retryAfter } = rateLimit(
     `newsletter:${clientKey(request)}`,
     LIMIT,
@@ -24,12 +21,15 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: "Malformed request." }, { status: 400 });
+  // Enforced on the bytes actually received, not on a header the caller
+  // controls and a chunked request omits entirely.
+  const read = await readJsonCapped(request, MAX_BYTES);
+  if (!read.ok) {
+    return read.reason === "too-large"
+      ? Response.json({ error: "Request too large." }, { status: 413 })
+      : Response.json({ error: "Malformed request." }, { status: 400 });
   }
+  const body = read.value;
 
   if (isBot(body)) return Response.json({ ok: true }, { status: 200 });
 
