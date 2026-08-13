@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { Swiper as SwiperClass } from "swiper";
 import { cn } from "@/lib/utils";
 
@@ -12,10 +13,22 @@ interface CarouselArrowsProps {
   className?: string;
 }
 
+interface NavState {
+  /** Swiper sets this when every slide already fits, so there is nothing to
+   *  scroll to and the arrows would do nothing at all. */
+  locked: boolean;
+  atStart: boolean;
+  atEnd: boolean;
+}
+
 /**
  * Previous/next controls rendered as real buttons rather than Swiper's own
  * divs, so they are focusable, labelled and keyboard-operable. Swiper's
  * built-in nav elements are hidden in globals.css.
+ *
+ * The buttons follow the carousel's actual state: they disappear entirely
+ * when every slide fits, and each one disables at its end of a non-looping
+ * carousel. Otherwise a visitor is offered a control that does nothing.
  */
 export function CarouselArrows({
   swiper,
@@ -23,6 +36,38 @@ export function CarouselArrows({
   tone = "auto",
   className,
 }: CarouselArrowsProps) {
+  const [nav, setNav] = useState<NavState>({
+    locked: false,
+    atStart: true,
+    atEnd: false,
+  });
+
+  useEffect(() => {
+    if (!swiper || swiper.destroyed) return;
+
+    const sync = () => {
+      if (swiper.destroyed) return;
+      setNav({
+        locked: Boolean(swiper.isLocked),
+        // A looping carousel is never at an end.
+        atStart: !swiper.params.loop && swiper.isBeginning,
+        atEnd: !swiper.params.loop && swiper.isEnd,
+      });
+    };
+
+    sync();
+    // `resize` and `breakpoint` matter because slidesPerView changes with the
+    // viewport, which is what decides whether the carousel is locked.
+    const events = ["slideChange", "resize", "breakpoint", "update", "observerUpdate"] as const;
+    events.forEach((e) => swiper.on(e, sync));
+    return () => {
+      if (swiper.destroyed) return;
+      events.forEach((e) => swiper.off(e, sync));
+    };
+  }, [swiper]);
+
+  if (nav.locked) return null;
+
   const buttonClass = cn(
     "grid h-11 w-11 place-items-center rounded-full border transition-all duration-300",
     "hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-40",
@@ -38,7 +83,7 @@ export function CarouselArrows({
         className={buttonClass}
         aria-label={`Previous ${label}`}
         onClick={() => swiper?.slidePrev()}
-        disabled={!swiper}
+        disabled={!swiper || nav.atStart}
       >
         <Chevron className="rotate-180" />
       </button>
@@ -47,7 +92,7 @@ export function CarouselArrows({
         className={buttonClass}
         aria-label={`Next ${label}`}
         onClick={() => swiper?.slideNext()}
-        disabled={!swiper}
+        disabled={!swiper || nav.atEnd}
       >
         <Chevron />
       </button>
