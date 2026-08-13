@@ -11,7 +11,7 @@ built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and Swi
 | react         | 19.2    |                                                  |
 | tailwindcss   | 4.x     | CSS-first config — the theme lives in `globals.css`, there is no `tailwind.config.ts` |
 | framer-motion | 13.x    | All animation                                    |
-| swiper        | 14.x    | Hero, featured-course, gallery and testimonial carousels |
+| swiper        | 14.x    | Hero, featured-course and gallery carousels      |
 
 ## Commands
 
@@ -46,7 +46,7 @@ src/
     motion/Reveal.tsx   Reveal / ZoomIn / Stagger / StaggerItem wrappers
     motion/Parallax.tsx Parallax (content) and ParallaxLayer (decorative)
   hooks/
-    useFormSubmit.ts    Shared form submission state (currently a stub)
+    useFormSubmit.ts    Posts a form to its endpoint and tracks the request
     useTheme.ts         Subscribes to the theme; see "Dark mode" below
     useReducedMotion.ts Hydration-safe `prefers-reduced-motion`
     useCarouselMotion.ts Stops carousel autoplay under reduced motion
@@ -199,38 +199,37 @@ still invented and needs checking:
 
 | What                                                                | Where                       |
 | ------------------------------------------------------------------- | --------------------------- |
-| Course levels, age ranges, schedules and **prices** (names are correct) | `data.ts` → `courses`   |
-| Testimonials (currently fictional)                                   | `data.ts` → `testimonials`  |
-| Statistics — 1,200 students, 35 countries, 96%, 180+ graduates       | `data.ts` → `stats`         |
-| Email addresses (`@mbif.edu`), phone number, URL                     | `data.ts` → `siteConfig`    |
+| Course levels, age ranges, schedules and class sizes (names are correct) | `data.ts` → `courses`  |
+| The site URL — `mbif.edu` is a placeholder domain                    | `data.ts` → `siteConfig`    |
 | Hero carousel headlines and the gallery cards                        | `data.ts` → `heroSlides`, `galleryItems` |
-| Social media links (all currently `#`)                               | `components/layout/Footer.tsx` |
-| Privacy / safeguarding / terms pages (footer links are `#`)          | `components/layout/Footer.tsx` |
+| The 17 bracketed placeholders in the legal drafts                    | `app/privacy`, `app/safeguarding`, `app/terms` |
 
-**Do not publish the testimonials** until they are real and the people quoted
-have agreed to appear.
+The contact details, social accounts, founder, motto, course names and every
+figure in `stats` were supplied by the Foundation and are correct.
 
-## Wiring up the forms
+The testimonials section was removed rather than shipped: the entries were
+invented and attributed to named people. `testimonials` is an empty array and
+`<Testimonials />` is not rendered. Add real quotes — with the permission of
+the people quoted — and put the section back on `app/page.tsx` to restore it.
 
-All three forms (application, contact, newsletter) validate properly and then
-call `useFormSubmit`, which currently resolves after a 700ms delay — nothing is
-sent anywhere. To make them real, replace the body of `submit` in
-`src/hooks/useFormSubmit.ts`:
+## The forms
 
-```ts
-const res = await fetch("/api/enquiries", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(_payload),
-});
-if (!res.ok) throw new Error("Request failed");
-```
+All three forms post to route handlers under `src/app/api/`: `enquiries`,
+`applications` and `newsletter`. Each one rate-limits, reads the body under a
+byte cap, discards honeypot submissions, and re-validates everything in
+`lib/forms/schema.ts` — the checks in the components are for usability only and
+are trivially bypassed. Payloads are never logged; an application contains a
+child's name and age.
 
-Then add a route handler at `src/app/api/enquiries/route.ts`. **Validate on the
-server too** — the client-side checks are for usability and are trivially
-bypassed. The application form collects children's names and ages, so treat the
-endpoint as handling personal data: rate-limit it, do not log payloads, and make
-sure the privacy policy the consent checkbox refers to actually exists.
+**Submissions are not delivered until a transport is configured.** Set
+`FORMS_DELIVERY` in `.env.local` (see `.env.example`). Until then, development
+logs that a submission arrived and production returns 503 with a message asking
+the visitor to email directly — it never reports success for something that
+went nowhere.
+
+Delivery is isolated in `lib/forms/deliver.ts`. A Resend implementation is
+included; swapping it for SMTP, a Google Sheet or a database means changing
+that one file.
 
 ## Deploying
 
