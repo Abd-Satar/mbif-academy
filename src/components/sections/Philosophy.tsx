@@ -8,11 +8,11 @@ import { cn } from "@/lib/utils";
 const points = [
   {
     title: "Rooted tradition.",
-    body: "Qur'an, Arabic and fiqh taught through classical texts and connected chains of transmission.",
+    body: "The Qur'an and the classical Arabic disciplines, taught through their established texts and connected chains of transmission.",
   },
   {
     title: "Contemporary method.",
-    body: "Live video classes, digital workbooks, recorded revision and a parent portal.",
+    body: "Live video classes, digital workbooks and recorded revision.",
   },
   {
     title: "Character first.",

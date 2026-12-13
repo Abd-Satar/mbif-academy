@@ -251,7 +251,7 @@ export const courses: Course[] = [
       "Eloquence and figurative expression across maʿānī, bayān and badīʿ — the study of why a passage is worded as it is.",
     schedule: "1 evening a week",
     duration: "20 weeks",
-    classSize: "Max 12 students",
+    classSize: "Max 8 students",
     featured: false,
   },
   {
@@ -264,7 +264,7 @@ export const courses: Course[] = [
       "The metres of classical poetry: scansion, the sixteen circles and the faults of metre, with practice on the classical dīwāns.",
     schedule: "1 evening a week",
     duration: "16 weeks",
-    classSize: "Max 12 students",
+    classSize: "Max 8 students",
     featured: false,
   },
 ];
@@ -303,7 +303,7 @@ export const features: Feature[] = [
   {
     title: "Safeguarding as standard",
     description:
-      "All staff are background-checked, sessions are recorded on request, and every child class follows our published safeguarding policy.",
+      "All staff are background-checked, group sessions are recorded, and every child class follows our published safeguarding policy.",
     icon: "shield",
   },
 ];
@@ -342,7 +342,7 @@ export const steps: Step[] = [
   {
     title: "Begin learning",
     description:
-      "Start your first lesson, with a two-week satisfaction guarantee on every new enrolment.",
+      "Start your first lesson. If the class isn't the right fit, tell us within the first two weeks and we will move you.",
   },
 ];
 
@@ -365,7 +365,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "Can I change my timetable mid-term?",
     answer:
-      "Yes, subject to availability. One-to-one sessions can be rescheduled up to 12 hours in advance through the student portal. Group class changes are handled by the admissions office and usually take two working days.",
+      "Yes, subject to availability. One-to-one sessions can be rescheduled up to 12 hours in advance by messaging your teacher. Group class changes are handled by the admissions team and usually take two working days.",
   },
 ];
 
@@ -396,7 +396,7 @@ export const contactFaqs: Faq[] = [
   {
     question: "I need to cancel a lesson today — what do I do?",
     answer:
-      "Message your teacher directly through the student portal. Sessions cancelled more than 12 hours in advance are rescheduled at no charge; later cancellations count as taken.",
+      "Message your teacher directly, or email the Foundation. Sessions cancelled more than 12 hours in advance are rescheduled; later cancellations count as taken.",
   },
   {
     question: "Can I speak to a teacher before enrolling?",

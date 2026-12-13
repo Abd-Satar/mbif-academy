@@ -45,7 +45,7 @@ const methodPoints = [
   },
   {
     title: "Smaller than a classroom.",
-    body: "Eight students maximum in group classes, four in children's classes, and one-to-one for memorisation.",
+    body: "Eight students maximum in group classes, and one-to-one for memorisation.",
   },
   {
     title: "Assessed, not assumed.",
