@@ -172,9 +172,9 @@ export const galleryItems: GalleryItem[] = [
     tone: "crimson",
   },
   {
-    title: "Morning prayer & dars",
-    caption: "The day opens with prayer, then the first lesson of the morning.",
-    category: "Daily rhythm",
+    title: "Prayer & dars",
+    caption: "Every class opens with prayer before the lesson begins.",
+    category: "Class rhythm",
     icon: "heart",
     tone: "brand",
   },
@@ -285,7 +285,7 @@ export const features: Feature[] = [
   {
     title: "Timetables that fit your life",
     description:
-      "Morning, evening and weekend slots across multiple time zones. Reschedule a session up to 12 hours before it starts.",
+      "Group classes run in the evenings, and one-to-one Qur'an lessons are arranged around your time zone. Reschedule a one-to-one session up to 12 hours before it starts.",
     icon: "clock",
   },
   {

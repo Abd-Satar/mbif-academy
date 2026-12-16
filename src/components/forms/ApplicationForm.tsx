@@ -266,7 +266,7 @@ export function ApplicationForm() {
               <input
                 {...p}
                 type="text"
-                placeholder="e.g. weekday evenings after 6pm, or Saturday mornings"
+                placeholder="e.g. Monday to Thursday evenings, after 6pm"
                 value={values.availability}
                 onChange={(e) => set("availability", e.target.value)}
               />
