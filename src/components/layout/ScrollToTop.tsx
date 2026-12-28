@@ -36,7 +36,8 @@ export function ScrollToTop() {
           exit={{ opacity: 0, scale: 0.8, y: 12 }}
           whileHover={{ y: -3 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed right-5 bottom-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-brand text-on-brand shadow-lift transition-colors hover:bg-brand-hover"
+          // Sits one button-height plus a gap above `WhatsAppButton`.
+          className="fixed right-5 bottom-20 z-40 grid h-12 w-12 place-items-center rounded-full bg-brand text-on-brand shadow-lift transition-colors hover:bg-brand-hover"
         >
           {/* Progress ring drawn around the button. */}
           <svg

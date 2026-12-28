@@ -63,6 +63,10 @@ export const founderPhoto: { src: string; width: number; height: number } = {
   height: 1600,
 };
 
+/** WhatsApp's own click-to-chat form, which needs the number bare: no plus,
+    no spaces. Shared by the footer icon and the floating chat button. */
+export const whatsappHref = `https://wa.me/${siteConfig.phone.replace(/[^\d]/g, "")}`;
+
 /**
  * Only accounts the Foundation actually holds are listed — an icon linking to
  * `#` is worse than no icon. `handle` is what a visitor is told they are going
@@ -72,9 +76,7 @@ export const socialLinks = [
   {
     platform: "WhatsApp",
     handle: siteConfig.phone,
-    // wa.me is WhatsApp's own click-to-chat form and needs the number bare:
-    // no plus, no spaces.
-    href: `https://wa.me/${siteConfig.phone.replace(/[^\d]/g, "")}`,
+    href: whatsappHref,
   },
   {
     platform: "Facebook",

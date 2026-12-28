@@ -8,6 +8,7 @@ import "swiper/css/effect-creative";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { siteConfig } from "@/lib/data";
 
@@ -149,6 +150,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <ScrollToTop />
+        <WhatsAppButton />
       </body>
     </html>
   );
